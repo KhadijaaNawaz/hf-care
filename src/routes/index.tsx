@@ -1341,6 +1341,9 @@ function HeroDemo({ motion }: { motion: boolean }) {
   return (
     <div className="dashboard-window hero-demo-video">
       <video
+        ref={(el) => {
+          if (el) el.playbackRate = 1.35;
+        }}
         src="/demo/hero-demo.mp4"
         poster="/demo/hero-demo-poster.jpg"
         aria-label="Live view of a patient's HF Care monitoring page"
@@ -1348,6 +1351,12 @@ function HeroDemo({ motion }: { motion: boolean }) {
         loop
         muted
         playsInline
+        onLoadedMetadata={(event) => {
+          event.currentTarget.playbackRate = 1.35;
+        }}
+        onPlay={(event) => {
+          event.currentTarget.playbackRate = 1.35;
+        }}
       />
     </div>
   );
