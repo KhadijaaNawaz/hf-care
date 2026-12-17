@@ -1169,7 +1169,7 @@
 .impact-bento { grid-template-columns: 1.2fr 1fr 1fr; grid-template-areas: "docs revenue revenue" "docs front front" "personal personal personal"; }
 .bento-docs { grid-area: docs; }
 .bento-revenue { grid-area: revenue; display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 220px); align-items: center; gap: 28px; border-color: oklch(0.89 0.03 185); background: var(--mint); }
-.bento-frontdesk { grid-area: front; display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 270px); align-items: center; gap: 24px; background: linear-gradient(135deg, var(--mint), white 70%); }
+.bento-frontdesk { grid-area: front; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); align-items: center; gap: 24px; background: linear-gradient(135deg, var(--mint), white 70%); }
 .bento-personal { grid-area: personal; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 48px; min-height: 0; background: linear-gradient(120deg, white, oklch(0.975 0.012 245)); }
 .revenue-ui { display: grid; margin: auto 0 0; padding: 24px 0 0; list-style: none; }
 .revenue-ui li { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 15px; }
@@ -1191,10 +1191,16 @@
 .is-motion .bento-revenue { --depth: 110px; }
 .is-motion .bento-frontdesk { --depth: 70px; }
 .is-motion .bento-personal { --depth: 40px; }
-.is-motion .chat-msg { --k: clamp(0, (var(--view, 1) - .45 - var(--i, 0) * .05) / .1, 1); opacity: var(--k); translate: 0 calc((1 - var(--k)) * 14px); }
-.is-motion .chat-msg:nth-of-type(1) { --i: 0; }
-.is-motion .chat-msg:nth-of-type(2) { --i: 1; }
-.is-motion .chat-msg:nth-of-type(3) { --i: 2; }
+@keyframes chat-msg-loop {
+  0% { opacity: 0; translate: 0 14px; }
+  10% { opacity: 1; translate: 0; }
+  75% { opacity: 1; translate: 0; }
+  90%, 100% { opacity: 0; translate: 0 14px; }
+}
+.is-motion .chat-msg { animation: chat-msg-loop 7s ease-in-out infinite backwards; }
+.is-motion .chat-msg:nth-of-type(1) { animation-delay: 0s; }
+.is-motion .chat-msg:nth-of-type(2) { animation-delay: .8s; }
+.is-motion .chat-msg:nth-of-type(3) { animation-delay: 1.6s; }
 @media (max-width: 1100px) {
   .impact-bento { grid-template-columns: 1fr 1fr; grid-template-areas: "docs docs" "revenue staff" "front front" "personal personal"; }
 }
@@ -1241,18 +1247,18 @@
 .ai-core { width: 380px; height: 380px; }
 .ai-ring-2 { inset: 30px; }
 .ai-ring-3 { inset: 56px; }
-.ai-lottie { width: 250px; height: 250px; margin: 0; }
+.ai-lottie { width: 320px; height: 320px; margin: 0; }
 .is-motion .ai-core { scale: calc(.6 + .4 * clamp(0, (var(--enter, 0) - .25) / .4, 1)); }
 @media (max-width: 1100px) {
   .ai-core { width: 250px; height: 250px; }
   .ai-ring-2 { inset: 20px; } .ai-ring-3 { inset: 38px; }
-  .ai-lottie { width: 170px; height: 170px; }
+  .ai-lottie { width: 220px; height: 220px; }
 }
 @media (max-width: 820px) {
   .ai-core-wrap { height: 320px; }
   .ai-core { width: 300px; height: 300px; }
   .ai-ring-2 { inset: 24px; } .ai-ring-3 { inset: 44px; }
-  .ai-lottie { width: 200px; height: 200px; }
+  .ai-lottie { width: 260px; height: 260px; }
 }
 
 /* ---------- Find the right program: cards dealt from the centre ---------- */
@@ -1569,14 +1575,14 @@
 @media (max-height: 820px) { .is-motion .stack-card { zoom: .9; } }
 
 /* ---------- More Lottie: EHR hub merge loop + remote-visit patient ---------- */
-.eco-lottie { width: 84px; height: 84px; margin-bottom: -6px; }
+.eco-lottie { width: 140px; height: 140px; margin-bottom: -6px; }
 .personal-lottie { width: 200px; height: 200px; margin-top: 24px; }
 @media (max-width: 820px) { .personal-lottie { width: 150px; height: 150px; margin: 16px auto 0; } }
 
 /* Remote-visit animation lives in How it works; the personalised-AI tile gives the chat more room */
-.how-lottie { display: block; width: 230px; height: 230px; margin-top: 44px; }
+.how-lottie { display: block; width: 290px; height: 290px; margin-top: 44px; }
 .bento-personal { grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); }
-@media (max-width: 1100px) { .how-lottie { width: 170px; height: 170px; margin-top: 28px; } }
+@media (max-width: 1100px) { .how-lottie { width: 210px; height: 210px; margin-top: 28px; } }
 @media (max-width: 820px) { .bento-personal { grid-template-columns: 1fr; } }
 
 /* ---------- Hero text entrance: words rise from a mask, accent underline draws, then the rest follows ---------- */
