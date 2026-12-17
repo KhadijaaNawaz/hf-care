@@ -151,15 +151,6 @@ type StyleVars = CSSProperties & Record<`--${string}`, string | number>;
 const at = (value: number): StyleVars => ({ "--at": value });
 const idx = (value: number): StyleVars => ({ "--i": value });
 
-// Connection hub nodes, placed on a 118px radius around the 260px orbit's centre.
-const hubNodes = [
-  { Icon: Activity, label: "RPM", x: 130, y: 12 },
-  { Icon: ClipboardCheck, label: "CCM", x: 242, y: 94 },
-  { Icon: Stethoscope, label: "PES", x: 199, y: 226 },
-  { Icon: FileText, label: "Records", x: 61, y: 226 },
-  { Icon: Bell, label: "Alerts", x: 18, y: 94 },
-] as const;
-
 const aiInputs = [
   { Icon: Activity, title: "Device readings", meta: "846 synced today" },
   { Icon: AudioLines, title: "Live call transcription", meta: "Calls transcribed in real time" },
@@ -568,25 +559,13 @@ function Index() {
 
       <section className="platform-track" id="platform" data-scroll="platform">
         <div className="platform-bridge">
-          <div className="bridge-orbit" aria-hidden="true">
-            <span /><span /><span />
-            <svg className="hub-lines" viewBox="0 0 260 260">
-              {hubNodes.map((node, index) => (
-                <line key={node.label} x1="130" y1="130" x2={node.x} y2={node.y} pathLength={1} style={idx(index)} />
-              ))}
-            </svg>
-            {hubNodes.map(({ Icon, label, x, y }, index) => (
-              <i
-                key={label}
-                className="hub-node"
-                style={{ left: `${(x / 260) * 100}%`, top: `${(y / 260) * 100}%`, "--i": index, "--dx": 130 - x, "--dy": 130 - y } as StyleVars}
-              >
-                <Icon size={13} />
-                <small>{label}</small>
-              </i>
-            ))}
-            <div><HeartPulse size={24} /></div>
-            <i className="bridge-reveal" />
+          <i className="bridge-reveal" aria-hidden="true" />
+          <div className="bridge-visual" aria-hidden="true">
+            <LottiePlayer
+              src="/animations/bridge-flow.json"
+              label="Animated flow of signals converging into one unified view"
+              className="bridge-visual-lottie"
+            />
           </div>
           <div className="bridge-copy"><div className="eyebrow eyebrow-light"><span className="eyebrow-mark" /> ONE TEAM, ONE VIEW</div><h2>Care gets clearer<br />when everything<br /><em>connects.</em></h2><p>HF Care brings patient signals, team workflows, and the next best action into one shared view—so your people can focus on the people who need them.</p><a className="button button-outline" href="#request-demo">See HF Care in action <ArrowRight size={16} /></a></div>
           <div className="bridge-metrics"><div><span>01</span><strong>Unified patient records</strong><small>One patient story across programs</small></div><div><span>02</span><strong>Purpose-built workflows</strong><small>For every care team and clinic</small></div><div><span>03</span><strong>AI-assisted operations</strong><small>Less admin, more meaningful care</small></div></div>
