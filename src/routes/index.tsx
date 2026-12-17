@@ -45,7 +45,6 @@ import {
   Wind,
   Workflow,
   X,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -486,7 +485,6 @@ function Index() {
             <div className="hero-side-note note-top"><span className="note-dot" /> LIVE PATIENT SIGNALS <span>04:32 PM</span></div>
             <HeroDemo motion={motion} />
             <div className="floating-alert"><span className="alert-icon"><Bell size={15} /></span><div><strong>Reading needs review</strong><small>Jordan Lee · Blood pressure above range</small></div><span className="alert-time">now</span></div>
-            <div className="hero-side-note note-bottom"><span className="ai-spark"><Zap size={13} /></span> SIGNAL TO ACTION <span>IN REAL TIME</span></div>
           </div>
           <a className="scroll-cue" href="#story"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
