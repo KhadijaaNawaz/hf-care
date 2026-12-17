@@ -1015,29 +1015,29 @@ function ImpactSection() {
           </div>
         </article>
         <article className="bento-tile bento-revenue" style={idx(1)}>
-          <span className="bento-kicker">REVENUE</span>
-          <h3>Less time, more revenue.</h3>
-          <ul className="revenue-ui" aria-label="Revenue workflow highlights">
-            <li><BadgeCheck size={17} /> Billable time captured as you work</li>
-            <li><BadgeCheck size={17} /> Expected codes surfaced for billers</li>
-            <li><BadgeCheck size={17} /> More patients managed per program</li>
-          </ul>
-        </article>
-        <article className="bento-tile bento-scale" style={idx(2)}>
-          <span className="bento-kicker">STAFFING</span>
-          <h3>Lower staffing cost.</h3>
-          <div className="scale-ui" aria-hidden="true">
-            {[38, 46, 52, 61, 70, 82, 94].map((height, index) => <i key={height} style={{ height: `${height}%`, "--i": index } as StyleVars} />)}
+          <div className="bento-copy">
+            <span className="bento-kicker">REVENUE &amp; CAPACITY</span>
+            <h3>More revenue. Lower staffing cost.</h3>
+            <ul className="revenue-ui" aria-label="Revenue workflow highlights">
+              <li><BadgeCheck size={17} /> Billable time captured as you work</li>
+              <li><BadgeCheck size={17} /> Expected codes surfaced for billers</li>
+              <li><BadgeCheck size={17} /> More patients managed per program</li>
+            </ul>
           </div>
-          <small className="scale-caption">Patients supported per staff member</small>
+          <div className="revenue-scale" aria-hidden="true">
+            <div className="scale-ui">
+              {[38, 46, 52, 61, 70, 82, 94].map((height, index) => <i key={height} style={{ height: `${height}%`, "--i": index } as StyleVars} />)}
+            </div>
+            <small className="scale-caption">Patients supported per staff member</small>
+          </div>
         </article>
-        <article className="bento-tile bento-frontdesk" style={idx(3)}>
+        <article className="bento-tile bento-frontdesk" style={idx(2)}>
           <div className="bento-copy"><span className="bento-kicker">FRONT DESK</span><h3>Front desk efficiency with AI.</h3>
             <div className="frontdesk-tags"><span><Headset size={15} /> Calls</span><span><MessageSquare size={15} /> Messages</span><span><FileText size={15} /> Documents</span></div>
           </div>
           <LottiePlayer src="/animations/front-desk-assistant.json" label="Animated front desk assistant handling calls and chats" className="frontdesk-lottie" />
         </article>
-        <article className="bento-tile bento-personal" style={idx(4)}>
+        <article className="bento-tile bento-personal" style={idx(3)}>
           <div className="bento-copy"><span className="bento-kicker">PERSONALISED AI</span><h3>Personalised AI for each patient.</h3></div>
           <div className="chat-ui" aria-label="Example conversation with a patient-specific AI assistant">
             <div className="chat-head"><span className="chat-bot"><Bot size={16} /></span><span><b>Jordan Lee · AI assistant</b><small>Hypertension · RPM</small></span></div>
@@ -1258,11 +1258,13 @@ function IntegrationsSection() {
         <div className="eco-hub">
           <div className="eco-hub-core">
             <LottiePlayer src="/animations/ehr-sync-loader.json" label="Animated data from many systems merging into one" className="eco-lottie" />
-            <strong>2</strong>
-            <span>EHR platforms</span>
+            <span>Connected systems</span>
           </div>
           <div className="ehr-sync" aria-label="Synced in both directions: demographics, vitals, clinical notes">
             <span>Demographics</span><ArrowLeftRight size={14} /><span>Vitals</span><ArrowLeftRight size={14} /><span>Clinical notes</span>
+          </div>
+          <div className="ehr-sync eco-extra" aria-label="Also connected: Withings, Twilio, email">
+            <span><Bluetooth size={13} /> Withings</span><span><PhoneCall size={13} /> Twilio</span><span><Mail size={13} /> Email</span>
           </div>
         </div>
         <div className="eco-side eco-right">
