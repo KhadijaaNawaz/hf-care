@@ -1219,7 +1219,7 @@ function OrganizationsSection() {
               <div key={metric.label}><small>{metric.label}</small><strong>{metric.value}</strong></div>
             ))}
           </div>
-          <figure className="org-photo">
+          <figure className="org-photo" data-scroll="org-photo">
             <img src={active.photo.url} alt={active.photo.alt} loading="lazy" />
             <figcaption>
               Photo by{" "}

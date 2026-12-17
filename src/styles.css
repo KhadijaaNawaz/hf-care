@@ -1524,7 +1524,6 @@
 .is-motion .billing-copy { translate: none; }
 .is-motion .bento-tile { translate: none; }
 .is-motion .docs-line { scale: none; }
-.is-motion .chat-msg { opacity: 1; translate: none; }
 .is-motion .orgs-stage { clip-path: none; }
 .is-motion .org-window, .is-motion .org-float, .is-motion .orgs-side { opacity: 1; translate: none; }
 .is-motion .footer-inner, .is-motion .footer-mark > span { translate: none; }
