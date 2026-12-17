@@ -1341,7 +1341,7 @@ function HeroDemo({ motion }: { motion: boolean }) {
   return (
     <div className="dashboard-window hero-demo-video">
       <video
-        src="/demo/hero-demo.webm"
+        src="/demo/hero-demo.mp4"
         poster="/demo/hero-demo-poster.jpg"
         aria-label="Live view of a patient's HF Care monitoring page"
         autoPlay
