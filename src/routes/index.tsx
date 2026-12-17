@@ -31,11 +31,9 @@ import {
   HeartPulse,
   Hospital,
   LayoutDashboard,
-  Mail,
   Menu,
   MessageSquare,
   PersonStanding,
-  PhoneCall,
   Receipt,
   Scale,
   Share2,
@@ -214,11 +212,12 @@ const organizations = [
       { label: "Enrolled patients", value: "3,920" },
       { label: "Escalations today", value: "9" },
     ],
-    rows: [
-      { name: "North Campus · Cardiology", meta: "412 patients", status: "yellow" },
-      { name: "Riverside · Internal medicine", meta: "286 patients", status: "green" },
-      { name: "West Clinic · Endocrinology", meta: "198 patients", status: "green" },
-    ],
+    photo: {
+      url: "https://images.unsplash.com/photo-1777269749032-d8d458ae594d?auto=format&fit=crop&w=1200&q=80",
+      alt: "Empty hospital corridor with patient seating",
+      credit: "Tasha Kostyuk",
+      creditUrl: "https://unsplash.com/@tashakostyuk?utm_source=hf_care&utm_medium=referral",
+    },
   },
   {
     id: "practices",
@@ -231,11 +230,12 @@ const organizations = [
       { label: "Enrolled patients", value: "640" },
       { label: "Reviews due", value: "11" },
     ],
-    rows: [
-      { name: "Dr. Amira Patel", meta: "3 readings to review", status: "yellow" },
-      { name: "Dr. Leon Brooks", meta: "All patients on track", status: "green" },
-      { name: "Dr. Sofia Grant", meta: "1 urgent follow-up", status: "red" },
-    ],
+    photo: {
+      url: "https://images.unsplash.com/photo-1758691462878-6edc3d3da1be?auto=format&fit=crop&w=1200&q=80",
+      alt: "Doctor consulting with a patient in a medical office",
+      credit: "Vitaly Gariev",
+      creditUrl: "https://unsplash.com/@silverkblack?utm_source=hf_care&utm_medium=referral",
+    },
   },
   {
     id: "specialty",
@@ -248,11 +248,12 @@ const organizations = [
       { label: "Weight alerts", value: "7" },
       { label: "Visits prepared", value: "18" },
     ],
-    rows: [
-      { name: "Rosa Sanchez", meta: "Weight +1.8 kg in 3 days", status: "red" },
-      { name: "Jordan Lee", meta: "BP above target", status: "yellow" },
-      { name: "Margaret Chen", meta: "Stable · plan on track", status: "green" },
-    ],
+    photo: {
+      url: "https://images.unsplash.com/photo-1758691462413-b07dee2933fe?auto=format&fit=crop&w=1200&q=80",
+      alt: "Doctor taking an elderly patient's blood pressure",
+      credit: "Vitaly Gariev",
+      creditUrl: "https://unsplash.com/@silverkblack?utm_source=hf_care&utm_medium=referral",
+    },
   },
   {
     id: "teams",
@@ -265,11 +266,12 @@ const organizations = [
       { label: "Notes drafted", value: "24" },
       { label: "Time logged", value: "61 h" },
     ],
-    rows: [
-      { name: "Call Margaret Chen", meta: "Medication review · 2:30 PM", status: "yellow" },
-      { name: "Escalate Rosa Sanchez", meta: "Nurse assigned", status: "red" },
-      { name: "Monthly CCM summary", meta: "Drafted · ready to sign", status: "green" },
-    ],
+    photo: {
+      url: "https://images.unsplash.com/photo-1758691463607-c1220b77aaaa?auto=format&fit=crop&w=1200&q=80",
+      alt: "Care coordinator on the phone with a patient",
+      credit: "Vitaly Gariev",
+      creditUrl: "https://unsplash.com/@silverkblack?utm_source=hf_care&utm_medium=referral",
+    },
   },
 ] as const;
 
@@ -277,12 +279,12 @@ type OrganizationId = (typeof organizations)[number]["id"];
 
 const ehrGroups = [
   {
-    title: "Hospital systems",
-    items: [{ name: "Epic", copy: "Enterprise health records · FHIR R4" }],
+    title: "Health records",
+    items: [{ name: "Epic" }, { name: "Oracle Cerner" }],
   },
   {
-    title: "Health networks",
-    items: [{ name: "Oracle Cerner", copy: "Enterprise health records · FHIR R4" }],
+    title: "Devices & communications",
+    items: [{ name: "Withings" }, { name: "Twilio" }, { name: "Email" }],
   },
 ] as const;
 
@@ -294,9 +296,6 @@ const integrationRows: { label: string; Icon: LucideIcon }[][] = [
     { label: "Pulse oximeters", Icon: HeartPulse },
   ],
   [
-    { label: "Withings devices", Icon: Bluetooth },
-    { label: "Twilio voice calls", Icon: PhoneCall },
-    { label: "Email notifications", Icon: Mail },
     { label: "Billing & claims", Icon: Receipt },
     { label: "FHIR R4 data exchange", Icon: Database },
   ],
@@ -1037,7 +1036,7 @@ function ImpactSection() {
           </div>
           <LottiePlayer src="/animations/front-desk-assistant.json" label="Animated front desk assistant handling calls and chats" className="frontdesk-lottie" />
         </article>
-        <article className="bento-tile bento-personal" style={idx(3)}>
+        <article className="bento-tile bento-personal" style={idx(3)} data-scroll="personal">
           <div className="bento-copy"><span className="bento-kicker">PERSONALISED AI</span><h3>Personalised AI for each patient.</h3></div>
           <div className="chat-ui" aria-label="Example conversation with a patient-specific AI assistant">
             <div className="chat-head"><span className="chat-bot"><Bot size={16} /></span><span><b>Jordan Lee · AI assistant</b><small>Hypertension · RPM</small></span></div>
@@ -1220,14 +1219,15 @@ function OrganizationsSection() {
               <div key={metric.label}><small>{metric.label}</small><strong>{metric.value}</strong></div>
             ))}
           </div>
-          <div className="org-chart" aria-hidden="true">
-            <svg viewBox="0 0 400 90" preserveAspectRatio="none"><path className="org-chart-fill" d="M0 70 C40 62 60 74 100 58 S160 40 200 46 S270 30 300 24 S360 18 400 10 L400 90 L0 90Z" /><path className="org-chart-line" d="M0 70 C40 62 60 74 100 58 S160 40 200 46 S270 30 300 24 S360 18 400 10" /></svg>
-          </div>
-          <div className="org-rows">
-            {active.rows.map((row) => (
-              <div className="org-row" key={row.name}><i className={`risk-dot risk-dot-${row.status}`} /><b>{row.name}</b><small>{row.meta}</small><ChevronRight size={16} /></div>
-            ))}
-          </div>
+          <figure className="org-photo">
+            <img src={active.photo.url} alt={active.photo.alt} loading="lazy" />
+            <figcaption>
+              Photo by{" "}
+              <a href={active.photo.creditUrl} target="_blank" rel="noopener noreferrer">{active.photo.credit}</a>
+              {" "}on{" "}
+              <a href="https://unsplash.com/?utm_source=hf_care&utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a>
+            </figcaption>
+          </figure>
         </div>
         <div className="org-float" aria-hidden="true"><Building2 size={16} /> Configured for <b>{active.label.toLowerCase()}</b></div>
       </div>
@@ -1263,17 +1263,12 @@ function IntegrationsSection() {
           <div className="ehr-sync" aria-label="Synced in both directions: demographics, vitals, clinical notes">
             <span>Demographics</span><ArrowLeftRight size={14} /><span>Vitals</span><ArrowLeftRight size={14} /><span>Clinical notes</span>
           </div>
-          <div className="ehr-sync eco-extra" aria-label="Also connected: Withings, Twilio, email">
-            <span><Bluetooth size={13} /> Withings</span><span><PhoneCall size={13} /> Twilio</span><span><Mail size={13} /> Email</span>
-          </div>
         </div>
         <div className="eco-side eco-right">
           <span className="eco-label">{practice.title}</span>
-          <div className="eco-grid">
-            {practice.items.map((item, index) => (
-              <div className="eco-tile" key={item.name} style={idx(index)}><i aria-hidden="true" /><b>{item.name}</b></div>
-            ))}
-          </div>
+          {practice.items.map((item, index) => (
+            <div className="eco-tile" key={item.name} style={idx(index)}><i aria-hidden="true" /><b>{item.name}</b></div>
+          ))}
         </div>
       </div>
 
