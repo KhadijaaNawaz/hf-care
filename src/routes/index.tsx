@@ -416,6 +416,7 @@ function Index() {
             )}
           </nav>
           <div className="header-actions">
+            <Link className="header-login" to="/coming-soon">Login</Link>
             <a className="header-demo" href="#request-demo"><span className="header-demo-full">Request a Demo</span><span className="header-demo-short">Demo</span> <ArrowUpRight size={16} /></a>
             <button
               className="menu-toggle"
@@ -446,7 +447,10 @@ function Index() {
               </div>
             ))}
           </nav>
-          <a className="button button-primary mobile-menu-cta" href="#request-demo" onClick={() => setMenuOpen(false)}>Request a Demo <ArrowRight size={16} /></a>
+          <div className="mobile-menu-actions">
+            <Link className="button button-outline" to="/coming-soon" onClick={() => setMenuOpen(false)}>Login</Link>
+            <a className="button button-primary mobile-menu-cta" href="#request-demo" onClick={() => setMenuOpen(false)}>Request a Demo <ArrowRight size={16} /></a>
+          </div>
         </div>
       </div>
       <button className="menu-scrim" type="button" aria-hidden="true" tabIndex={-1} data-open={menuOpen} onClick={() => setMenuOpen(false)} />
