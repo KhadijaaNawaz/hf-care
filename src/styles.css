@@ -762,7 +762,7 @@
 .ai-intro { max-width: 860px; margin: 0 auto; text-align: center; }
 .ai-intro .eyebrow { justify-content: center; }
 .ai-intro h2, .impact-heading h2, .how-intro h2, .orgs-side h2, .integrations-heading h2 { font-family: var(--font-display); font-weight: 500; line-height: 1.07; letter-spacing: -2.6px; }
-.ai-intro h2 { margin: 22px 0 20px; color: var(--ink); font-size: clamp(40px, 4.6vw, 68px); }
+.ai-intro h2 { margin: 22px 0 20px; color: var(--ink); font-size: clamp(36px, 4.2vw, 60px); }
 .ai-intro h2 span, .impact-heading h2 span, .orgs-side h2 span { color: var(--teal); }
 .ai-intro p { max-width: 660px; margin: 0 auto; color: var(--ink-muted); font-size: 17px; line-height: 1.75; }
 .ai-flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 1.05fr) minmax(0, 1fr); align-items: center; margin-top: 64px; }
@@ -804,7 +804,7 @@
 /* ---------- Business impact: asymmetric bento with layered parallax ---------- */
 .impact-section { position: relative; z-index: 5; padding: 120px max(40px, calc((100% - 1360px) / 2)) 130px; background: var(--paper); }
 .impact-heading { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 48px; margin-bottom: 56px; }
-.impact-heading h2 { margin: 22px 0 0; color: var(--ink); font-size: clamp(42px, 4.8vw, 70px); }
+.impact-heading h2 { margin: 22px 0 0; color: var(--ink); font-size: clamp(38px, 4.3vw, 62px); }
 .impact-heading > p { justify-self: end; max-width: 460px; margin: 0 0 8px; color: var(--ink-muted); font-size: 17px; line-height: 1.75; }
 .impact-bento { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px; }
 .bento-tile { position: relative; display: flex; flex-direction: column; min-height: 300px; padding: 32px; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: white; }
@@ -864,7 +864,7 @@
 /* ---------- How it works: path drawn by scrolling ---------- */
 .how-section { position: relative; z-index: 5; display: grid; grid-template-columns: .78fr 1.22fr; gap: 80px; margin-top: -40px; padding: 140px max(40px, calc((100% - 1360px) / 2)); border-radius: 40px 40px 0 0; background: var(--ink); color: white; }
 .how-intro { position: sticky; top: 140px; align-self: start; }
-.how-intro h2 { margin: 22px 0 20px; color: white; font-size: clamp(44px, 4.8vw, 72px); }
+.how-intro h2 { margin: 22px 0 20px; color: white; font-size: clamp(40px, 4.3vw, 64px); }
 .how-intro h2 em, .integrations-heading h2 em { color: oklch(0.69 0.102 185); font-style: normal; }
 .how-intro p { max-width: 400px; margin: 0 0 30px; color: oklch(0.8 0.018 245); font-size: 17px; line-height: 1.75; }
 .how-track { position: relative; }
@@ -898,7 +898,7 @@
 
 /* ---------- Healthcare organizations: interactive split screen ---------- */
 .orgs-section { position: relative; z-index: 5; display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 72px; margin-top: -40px; padding: 140px max(40px, calc((100% - 1360px) / 2)); border-radius: 40px 40px 0 0; background: white; }
-.orgs-side h2 { margin: 22px 0 34px; color: var(--ink); font-size: clamp(40px, 4.4vw, 64px); }
+.orgs-side h2 { margin: 22px 0 34px; color: var(--ink); font-size: clamp(36px, 4vw, 57px); }
 .orgs-list { display: grid; gap: 10px; }
 .org-option { display: grid; grid-template-columns: 50px 1fr 20px; align-items: center; gap: 16px; width: 100%; padding: 18px 20px; border: 1px solid var(--line); border-radius: 20px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease, color .25s ease; }
 .org-option:hover { border-color: oklch(0.539 0.092 188.9 / 45%); }
@@ -940,7 +940,7 @@
 .integrations-section { position: relative; z-index: 5; overflow: hidden; margin-top: -40px; padding: 140px 0 150px; border-radius: 40px 40px 0 0; background: var(--ink); color: white; }
 .integrations-heading { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 0 48px; width: min(1360px, calc(100% - 80px)); margin: 0 auto 72px; }
 .integrations-heading .eyebrow { grid-column: 1; }
-.integrations-heading h2 { grid-column: 1; margin: 22px 0 0; color: white; font-size: clamp(42px, 4.8vw, 70px); }
+.integrations-heading h2 { grid-column: 1; margin: 22px 0 0; color: white; font-size: clamp(38px, 4.3vw, 62px); }
 .integrations-heading p { grid-column: 2; grid-row: 2; justify-self: end; max-width: 480px; margin: 0; color: oklch(0.8 0.018 245); font-size: 17px; line-height: 1.75; }
 .integrations-band { position: relative; display: grid; gap: 18px; -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
 .integration-row { display: flex; gap: 18px; width: max-content; }
@@ -1043,9 +1043,9 @@
 /* ---------- Audit adjustments ---------- */
 @media (min-width: 961px) { .header-bar .site-header { width: min(1400px, calc(100% - 80px)); } }
 .button { white-space: nowrap; }
-.hero-copy h1 { font-size: clamp(46px, 4.7vw, 76px); }
-.story-intro h2 { font-size: clamp(44px, 4.3vw, 64px); }
-.cta-copy h2 { font-size: clamp(42px, 4.2vw, 64px); }
+.hero-copy h1 { font-size: clamp(42px, 4.3vw, 68px); }
+.story-intro h2 { font-size: clamp(40px, 3.9vw, 58px); }
+.cta-copy h2 { font-size: clamp(38px, 3.8vw, 57px); }
 .ai-section { padding-bottom: 80px; }
 .impact-section { padding-top: 96px; }
 .scale-ui { height: 170px; }
