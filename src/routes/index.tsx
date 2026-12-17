@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Activity,
   ArrowDownRight,
@@ -76,11 +76,11 @@ export const Route = createFileRoute("/")({
 });
 
 const navLinks = [
-  { label: "Platform", href: "#platform" },
-  { label: "Solutions", href: "#programs" },
-  { label: "AI", href: "#ai" },
-  { label: "Integrations", href: "#integrations" },
-  { label: "About", href: "#story" },
+  { label: "Platform", href: "/coming-soon" },
+  { label: "Solutions", href: "/coming-soon" },
+  { label: "AI", href: "/coming-soon" },
+  { label: "Integrations", href: "/coming-soon" },
+  { label: "About", href: "/coming-soon" },
 ] as const;
 
 // Every care program HF Care supports. `stage` is the showcase panel that demonstrates it.
@@ -374,13 +374,6 @@ function Index() {
     programsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  // Solutions menu: open the chosen program on the module board.
-  const openSolution = (program: CareProgram) => {
-    setMenuOpen(false);
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    scrollToStackCard(program.id);
-  };
-
   // Open a program's panel. With motion on, the panels are a pinned scroll track, so scroll to the
   // middle of that program's stretch; otherwise open it directly.
   const scrollToStackCard = (id: PanelId) => {
@@ -404,21 +397,21 @@ function Index() {
           <nav className="main-nav" aria-label="Main navigation">
             {navLinks.map((link) =>
               link.label === "Solutions" ? (
-                <div className="nav-dropdown" key={link.href}>
+                <div className="nav-dropdown" key={link.label}>
                   <button type="button" className="nav-dropdown-trigger" aria-haspopup="true" aria-controls="solutions-menu">
                     Solutions <ChevronDown size={15} />
                   </button>
                   <div className="nav-dropdown-panel" id="solutions-menu">
                     {carePrograms.map((solution) => (
-                      <button type="button" key={solution.id} className="nav-solution" onClick={() => openSolution(solution)}>
+                      <Link to="/coming-soon" key={solution.id} className="nav-solution">
                         <span className="nav-solution-badge">{solution.short}</span>
                         <span><b>{solution.label}</b><small>{solution.copy}</small></span>
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 </div>
               ) : (
-                <a key={link.href} href={link.href}>{link.label}</a>
+                <Link key={link.label} to={link.href}>{link.label}</Link>
               ),
             )}
           </nav>
@@ -439,14 +432,14 @@ function Index() {
         <div className="mobile-menu" id="mobile-menu" aria-hidden={!menuOpen} inert={!menuOpen}>
           <nav aria-label="Mobile navigation">
             {navLinks.map((link, index) => (
-              <div key={link.href} className="mobile-menu-item" style={idx(index)}>
-                <a href={link.href} onClick={() => setMenuOpen(false)}>
+              <div key={link.label} className="mobile-menu-item" style={idx(index)}>
+                <Link to={link.href} onClick={() => setMenuOpen(false)}>
                   <span>0{index + 1}</span>{link.label}<ArrowRight size={18} />
-                </a>
+                </Link>
                 {link.label === "Solutions" && (
                   <div className="mobile-solutions">
                     {carePrograms.map((solution) => (
-                      <button type="button" key={solution.id} onClick={() => openSolution(solution)}><b>{solution.short}</b>{solution.label}</button>
+                      <Link to="/coming-soon" key={solution.id} onClick={() => setMenuOpen(false)}><b>{solution.short}</b>{solution.label}</Link>
                     ))}
                   </div>
                 )}
@@ -527,7 +520,6 @@ function Index() {
         <div className="programs-sticky">
           <div className="programs-heading">
             <div><div className="eyebrow"><span className="eyebrow-mark" /> ONE CONNECTED CARE MODEL</div><h2>See the platform<br /><span>in action.</span></h2></div>
-            <p>Step inside three live workflows—RPM, CCM, and PES—from the first reading to the next care decision.</p>
           </div>
           <div className="program-selector" role="tablist" aria-label="Explore HF Care programs">
             {programs.map((program, index) => (
@@ -1015,15 +1007,7 @@ function ImpactSection() {
           </div>
           <LottiePlayer src="/animations/front-desk-assistant.json" label="Animated front desk assistant handling calls and chats" className="frontdesk-lottie" />
         </article>
-        <article className="bento-tile bento-personal" style={idx(3)} data-scroll="personal">
-          <div className="bento-copy"><span className="bento-kicker">PERSONALISED AI</span><h3>Personalised AI for each patient.</h3></div>
-          <div className="chat-ui" aria-label="Example conversation with a patient-specific AI assistant">
-            <div className="chat-head"><span className="chat-bot"><Bot size={16} /></span><span><b>Jordan Lee · AI assistant</b><small>Hypertension · RPM</small></span></div>
-            <p className="chat-msg chat-msg-bot">Systolic readings have been above target for 3 days. Suggest a medication review call?</p>
-            <p className="chat-msg chat-msg-user">Yes—schedule it for tomorrow morning.</p>
-            <p className="chat-msg chat-msg-bot">Call booked for 9:30 AM and added to the care plan.</p>
-          </div>
-        </article>
+     
       </div>
     </section>
   );
