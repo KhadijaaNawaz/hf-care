@@ -231,6 +231,7 @@
 .hero-product-wrap { min-width: 0; position: relative; z-index: 1; padding: 35px 0 32px 5px; animation: rise-in .85s .12s both ease-out; }
 .product-backdrop { position: absolute; inset: 20px -5px 7px 30px; border-radius: 14px; background: var(--ink); transform: rotate(2.1deg); box-shadow: 0 30px 60px oklch(0.271 0.068 254.1 / 20%); }
 .dashboard-window { position: relative; overflow: hidden; border: 1px solid oklch(0.86 0.017 245); border-radius: 8px; background: white; box-shadow: 0 20px 60px oklch(0.271 0.068 254.1 / 13%); transform: perspective(1500px) rotateY(-2deg) rotateX(.6deg); animation: dashboard-float 7s ease-in-out infinite; }
+.hero-demo-video video, .hero-demo-still img { display: block; width: 100%; height: auto; }
 .dashboard-topbar { height: 46px; padding: 0 18px; border-bottom: 1px solid oklch(0.94 0.009 245); display: flex; align-items: center; justify-content: space-between; }
 .dash-brand, .dash-top-actions { display: flex; align-items: center; gap: 8px; }
 .dash-brand { color: var(--ink); font-size: 9px; font-weight: 600; }

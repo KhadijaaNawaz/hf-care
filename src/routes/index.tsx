@@ -496,7 +496,7 @@ function Index() {
           <div className="hero-product-wrap" aria-label="Preview of the HF Care patient monitoring dashboard">
             <div className="product-backdrop" />
             <div className="hero-side-note note-top"><span className="note-dot" /> LIVE PATIENT SIGNALS <span>04:32 PM</span></div>
-            <DashboardPreview gradientId="hero-chart-fill" />
+            <HeroDemo motion={motion} />
             <div className="floating-alert"><span className="alert-icon"><Bell size={15} /></span><div><strong>Reading needs review</strong><small>Jordan Lee · Blood pressure above range</small></div><span className="alert-time">now</span></div>
             <div className="hero-side-note note-bottom"><span className="ai-spark"><Zap size={13} /></span> SIGNAL TO ACTION <span>IN REAL TIME</span></div>
           </div>
@@ -1363,6 +1363,29 @@ function DashboardPreview({ gradientId }: { gradientId: string }) {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function HeroDemo({ motion }: { motion: boolean }) {
+  if (!motion) {
+    return (
+      <div className="dashboard-window hero-demo-still">
+        <img src="/demo/hero-demo-poster.jpg" alt="Live view of a patient's HF Care monitoring page" loading="eager" />
+      </div>
+    );
+  }
+  return (
+    <div className="dashboard-window hero-demo-video">
+      <video
+        src="/demo/hero-demo.webm"
+        poster="/demo/hero-demo-poster.jpg"
+        aria-label="Live view of a patient's HF Care monitoring page"
+        autoPlay
+        loop
+        muted
+        playsInline
+      />
     </div>
   );
 }
